@@ -1,5 +1,5 @@
 import Box from "@mui/material/Box";
-import styled from "@mui/material/styles/styled";
+import { styled } from "@mui/material/styles";
 import React from "react";
 import { Handle } from "reactflow";
 

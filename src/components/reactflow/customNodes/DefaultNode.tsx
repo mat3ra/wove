@@ -1,5 +1,5 @@
 import Box from "@mui/material/Box";
-import styled from "@mui/material/styles/styled";
+import { styled } from "@mui/material/styles";
 import React from "react";
 import { Handle, Position } from "reactflow";
 
@@ -33,7 +33,9 @@ function DefaultNode(props: Props) {
         },
     };
 
-    const { target, source } = (handlePositions as Record<string, { source: Position; target: Position }>)[direction];
+    const { target, source } = (
+        handlePositions as Record<string, { source: Position; target: Position }>
+    )[direction];
 
     return (
         <NodeContainer>
