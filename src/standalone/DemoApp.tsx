@@ -58,16 +58,22 @@ export function DemoApp() {
             <Box>
                 <Typography
                     variant="h4"
-                    fontWeight={700}
                     sx={{
+                        fontWeight: 700,
                         background: "linear-gradient(135deg, #7c4dff 0%, #00e5ff 100%)",
                         WebkitBackgroundClip: "text",
                         WebkitTextFillColor: "transparent",
                         mb: 0.5,
-                    }}>
+                    }}
+                >
                     Wove — Workflow Viewer
                 </Typography>
-                <Typography variant="body2" color="text.secondary">
+                <Typography
+                    variant="body2"
+                    sx={{
+                        color: "text.secondary",
+                    }}
+                >
                     Standalone demo · {allWorkflows.length} workflows from standata. Any page can
                     render its own workflow JSON with{" "}
                     <Box component="code" sx={{ fontFamily: "monospace" }}>
@@ -81,7 +87,15 @@ export function DemoApp() {
                 </Typography>
             </Box>
 
-            <Stack direction="row" spacing={2} alignItems="center" flexWrap="wrap" useFlexGap>
+            <Stack
+                direction="row"
+                spacing={2}
+                useFlexGap
+                sx={{
+                    alignItems: "center",
+                    flexWrap: "wrap",
+                }}
+            >
                 <FormControl size="small" sx={{ minWidth: 340 }} disabled={Boolean(pastedConfig)}>
                     <InputLabel id="workflow-select-label">Workflow</InputLabel>
                     <Select
@@ -89,7 +103,8 @@ export function DemoApp() {
                         id="workflow-select"
                         value={selectedIndex}
                         label="Workflow"
-                        onChange={(e) => setSelectedIndex(Number(e.target.value))}>
+                        onChange={(e) => setSelectedIndex(Number(e.target.value))}
+                    >
                         {allWorkflows.map((workflow, index) => (
                             // eslint-disable-next-line react/no-array-index-key
                             <MenuItem key={index} value={index}>
@@ -102,7 +117,12 @@ export function DemoApp() {
 
             <Paper variant="outlined" sx={{ p: 2 }}>
                 <Stack spacing={1.5}>
-                    <Typography variant="overline" color="text.secondary">
+                    <Typography
+                        variant="overline"
+                        sx={{
+                            color: "text.secondary",
+                        }}
+                    >
                         Render workflow JSON
                     </Typography>
                     <TextField
@@ -115,7 +135,9 @@ export function DemoApp() {
                         size="small"
                         value={pastedJson}
                         onChange={(e) => setPastedJson(e.target.value)}
-                        InputProps={{ sx: { fontFamily: "monospace", fontSize: "0.75rem" } }}
+                        slotProps={{
+                            input: { sx: { fontFamily: "monospace", fontSize: "0.75rem" } },
+                        }}
                     />
                     {pasteError && <Alert severity="error">{pasteError}</Alert>}
                     <Stack direction="row" spacing={1}>
@@ -123,13 +145,15 @@ export function DemoApp() {
                             variant="contained"
                             size="small"
                             disabled={!pastedJson.trim()}
-                            onClick={renderPastedJson}>
+                            onClick={renderPastedJson}
+                        >
                             Render
                         </Button>
                         <Button
                             size="small"
                             disabled={!pastedJson && !pastedConfig}
-                            onClick={clearPastedJson}>
+                            onClick={clearPastedJson}
+                        >
                             Clear
                         </Button>
                     </Stack>
@@ -141,7 +165,13 @@ export function DemoApp() {
             {workflowConfig ? (
                 <WorkflowViewer workflow={workflowConfig} />
             ) : (
-                <Typography color="text.secondary">No workflows found in standata.</Typography>
+                <Typography
+                    sx={{
+                        color: "text.secondary",
+                    }}
+                >
+                    No workflows found in standata.
+                </Typography>
             )}
         </Stack>
     );

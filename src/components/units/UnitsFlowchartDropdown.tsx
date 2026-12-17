@@ -91,7 +91,12 @@ function UnitsFlowchartDropdown(props: Props) {
     };
 
     return (
-        <Stack direction="row" alignItems="center">
+        <Stack
+            direction="row"
+            sx={{
+                alignItems: "center",
+            }}
+        >
             <Typography variant="body2" align="center">
                 Auto fit
             </Typography>
@@ -108,9 +113,7 @@ function UnitsFlowchartDropdown(props: Props) {
             />
             <ul className="actions">
                 <li>
-                    <InfoPopover
-                        title="Subworkflow">
-
+                    <InfoPopover title="Subworkflow">
                         This is a graphical representation of the subworkflow units.
                         <UnitTypeTitle variant="body2" color="text.primary">
                             Unit Types
@@ -133,7 +136,8 @@ function UnitsFlowchartDropdown(props: Props) {
                         <Link
                             href="https://docs.mat3ra.com/workflow-designer/subworkflow-editor/units-flowchart/#unit-types"
                             target="_blank"
-                            underline="hover">
+                            underline="hover"
+                        >
                             Documentation is here
                         </Link>
                     </InfoPopover>

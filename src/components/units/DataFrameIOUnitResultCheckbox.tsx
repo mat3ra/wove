@@ -19,7 +19,13 @@ export function DataFrameIOUnitResultCheckbox({
 }: DataFrameIOUnitResultCheckboxProps) {
     const CheckboxAny = Checkbox as any;
     return (
-        <Grid item xs={6} md={4} lg={3}>
+        <Grid
+            size={{
+                xs: 6,
+                md: 4,
+                lg: 3,
+            }}
+        >
             <CheckboxAny
                 className="result-checkbox"
                 id={id}
