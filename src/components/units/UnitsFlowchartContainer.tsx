@@ -222,9 +222,12 @@ export default function UnitsFlowchartContainer({
             >
                 <Stack
                     direction="row"
-                    justifyContent="space-between"
-                    alignItems="flex-end"
-                    sx={{ pl: 2, py: 1 }}
+                    sx={{
+                        justifyContent: "space-between",
+                        alignItems: "flex-end",
+                        pl: 2,
+                        py: 1,
+                    }}
                 >
                     <Typography variant="overline">UNITS</Typography>
                     <UnitsFlowchartDropdown
@@ -241,11 +244,13 @@ export default function UnitsFlowchartContainer({
                 <Divider />
 
                 <Box
-                    minHeight="600px"
                     tabIndex={0}
-                    flex={1}
                     onFocus={handleFocus}
                     onBlur={handleBlur}
+                    sx={{
+                        minHeight: "600px",
+                        flex: 1,
+                    }}
                 >
                     <UnitsFlowchart
                         units={flowchartUnits}
