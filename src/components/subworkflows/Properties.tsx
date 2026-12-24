@@ -42,8 +42,19 @@ export function Properties({ subworkflow, onUpdate, editable = true }: Propertie
 
     return (
         <Stack spacing={1}>
-            <Stack direction="row" justifyContent="space-between" alignItems="center">
-                <Typography variant="subtitle2" color="text.primary">
+            <Stack
+                direction="row"
+                sx={{
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                }}
+            >
+                <Typography
+                    variant="subtitle2"
+                    sx={{
+                        color: "text.primary",
+                    }}
+                >
                     Properties
                 </Typography>
                 <InfoPopover title="Subworkflow Properties">

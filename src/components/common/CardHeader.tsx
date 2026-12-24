@@ -95,7 +95,13 @@ export function CardHeader({
                 )
             }
             title={
-                <Typography noWrap variant="subtitle2" color="text.primary">
+                <Typography
+                    noWrap
+                    variant="subtitle2"
+                    sx={{
+                        color: "text.primary",
+                    }}
+                >
                     {title}
                 </Typography>
             }
