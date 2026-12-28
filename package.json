@@ -23,7 +23,7 @@
         "build:standalone": "vite build",
         "copy-css": "mkdir -p dist/stylesheets && cp src/stylesheets/* dist/stylesheets/ 2>/dev/null || true",
         "transpile": "tsc",
-        "test": "node --import tsx --test tests/*.tests.ts tests/*.tests.tsx",
+        "test": "node --require ./tests/setup/ignoreCss.cjs --import tsx --test tests/*.tests.ts tests/*.tests.tsx",
         "lint": "eslint src tests && prettier --check src tests",
         "prepublishOnly": "npm run build"
     },
@@ -45,6 +45,7 @@
         "@mat3ra/standata": "*",
         "@mui/icons-material": "^7.3.0 || ^9.0.0",
         "@mui/material": "^7.3.0 || ^9.0.0",
+        "@mui/x-data-grid-premium": "^9.19.0",
         "react": "^18.0.0 || ^19.0.0",
         "react-dom": "^18.0.0 || ^19.0.0"
     },
@@ -53,6 +54,9 @@
             "optional": true
         },
         "@mat3ra/move": {
+            "optional": true
+        },
+        "@mui/x-data-grid-premium": {
             "optional": true
         }
     },
@@ -63,7 +67,7 @@
         "@emotion/styled": "^11.11.0",
         "@mat3ra/ade": "2026.8.18-0",
         "@mat3ra/code": "https://github.com/mat3ra/code/releases/download/wip-dfeb22d/code.tgz",
-        "@mat3ra/cove": "https://github.com/mat3ra/cove/releases/download/wip-dfab155/cove.tgz",
+        "@mat3ra/cove": "https://github.com/mat3ra/cove/releases/download/wip-2cf5cc6/cove.tgz",
         "@mat3ra/esse": "2026.8.18-2",
         "@mat3ra/ide": "2026.10.31-0",
         "@mat3ra/made": "2026.8.18-0",
@@ -72,9 +76,10 @@
         "@mat3ra/standata": "2026.8.18-0",
         "@mat3ra/tsconfig": "^2024.6.3-0",
         "@mat3ra/wode": "2026.8.29-0",
-        "@mui/icons-material": "^7.3.11",
-        "@mui/material": "^7.3.11",
-        "@mui/system": "^7.3.11",
+        "@mui/icons-material": "^9.6.0",
+        "@mui/material": "^9.6.0",
+        "@mui/system": "^9.6.0",
+        "@mui/x-data-grid-premium": "^9.19.0",
         "@types/lodash": "^4.14.202",
         "@types/node": "^20.11.30",
         "@types/react": "^19.2.0",
@@ -83,6 +88,7 @@
         "lodash": "^4.17.4",
         "react": "^19.2.0",
         "react-dom": "^19.2.0",
+        "sift": "^17.1.4",
         "tsx": "^4.22.4",
         "typescript": "^5.6.6",
         "underscore": "^1.8.3",

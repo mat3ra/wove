@@ -100,11 +100,35 @@ display(HTML(html))
 display(Javascript(js))
 ```
 
+## List workflows
+
+`WorkflowExplorer` is cove's `EntityExplorer` with the columns every wode workflow has. It shows the
+rows it is given and reports what the user changes: loading and storing are up to the app.
+
+```tsx
+import {
+    WORKFLOW_COLUMNS,
+    WORKFLOW_SEARCH_FIELDS,
+    WorkflowExplorer,
+} from "@mat3ra/wove/dist/components/explorer";
+
+// Module-level constants: a new array on each render rebuilds the grid.
+const COLUMNS = [...WORKFLOW_COLUMNS, { id: "owner", title: "Owner", value: ({ owner }) => owner }];
+const SEARCH = { fields: [...WORKFLOW_SEARCH_FIELDS, { id: "owner" }], jsonSchema };
+
+<WorkflowExplorer {...list} columns={COLUMNS} search={SEARCH} onOpen={openWorkflow} />;
+```
+
+- Without `columns` it shows `WORKFLOW_COLUMNS`. To replace one, filter it out by its `id`.
+- It needs `@mui/x-data-grid-premium`, Material UI 9 and cove's theme. It is not in the main export, so
+  who only shows a workflow does not load the grid.
+- `src/standalone/explorer` is a complete example, with the rows in memory.
+
 ## Development
 
 ```bash
 npm run dev               # demo page on http://localhost:3007 — pick a standata workflow, or
-                          # paste workflow JSON to render it
+                          # paste workflow JSON to render it, or list them all in the explorer
 npm run build             # library build (tsc) → dist/
 npm run build:standalone  # bundle → build/main.js + build/main.css
 npm test

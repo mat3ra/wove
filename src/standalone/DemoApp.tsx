@@ -16,12 +16,19 @@ import MenuItem from "@mui/material/MenuItem";
 import Paper from "@mui/material/Paper";
 import Select from "@mui/material/Select";
 import Stack from "@mui/material/Stack";
+import Tab from "@mui/material/Tab";
+import Tabs from "@mui/material/Tabs";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
-import React, { useMemo, useState } from "react";
+import React, { lazy, Suspense, useMemo, useState } from "react";
 
 import { WorkflowViewer } from "../components/workflows/WorkflowViewer";
 import { parseWorkflowConfig } from "../utils/workflowConfig";
+
+// A chunk of its own: the pages that load main.js for `renderWorkflow` do not need the data grid.
+const WorkflowExplorerDemo = lazy(() => import("./explorer/WorkflowExplorerDemo"));
+
+type DemoTab = "viewer" | "explorer";
 
 export function DemoApp() {
     // The standata catalog type declares only the index fields; the loaded JSONs are workflows.
@@ -30,6 +37,7 @@ export function DemoApp() {
         [],
     );
 
+    const [tab, setTab] = useState<DemoTab>("viewer");
     const [selectedIndex, setSelectedIndex] = useState(0);
     const [pastedJson, setPastedJson] = useState("");
     const [pastedConfig, setPastedConfig] = useState<WorkflowSchema | null>(null);
@@ -53,8 +61,33 @@ export function DemoApp() {
         setPasteError(null);
     };
 
+    const openWorkflow = (workflow: WorkflowSchema) => {
+        clearPastedJson();
+        setSelectedIndex(allWorkflows.indexOf(workflow));
+        setTab("viewer");
+    };
+
+    const tabs = (
+        <Tabs value={tab} onChange={(_event, value: DemoTab) => setTab(value)}>
+            <Tab value="viewer" label="Viewer" />
+            <Tab value="explorer" label="Explorer" />
+        </Tabs>
+    );
+
+    if (tab === "explorer") {
+        return (
+            <Stack spacing={3}>
+                {tabs}
+                <Suspense fallback={null}>
+                    <WorkflowExplorerDemo workflows={allWorkflows} onOpen={openWorkflow} />
+                </Suspense>
+            </Stack>
+        );
+    }
+
     return (
         <Stack spacing={3} sx={{ maxWidth: 900, mx: "auto" }}>
+            {tabs}
             <Box>
                 <Typography
                     variant="h4"
