@@ -19,8 +19,8 @@ import "./bootstrap";
 
 import ScopedCssBaseline from "@mui/material/ScopedCssBaseline";
 import { ThemeProvider } from "@mui/material/styles";
-import React from "react";
-import ReactDOM from "react-dom";
+import React, { StrictMode } from "react";
+import { createRoot, type Root } from "react-dom/client";
 
 import { WorkflowViewer, type WorkflowViewerProps } from "../components/workflows/WorkflowViewer";
 import type { WorkflowConfigInput } from "../utils/workflowConfig";
@@ -40,6 +40,15 @@ export type RenderWorkflowOptions = Pick<
     /** Palette mode for the bundled theme. Defaults to `"dark"`. */
     themeMode?: ThemeMode;
 };
+
+// A second call for the same container re-renders into its root, as ReactDOM.render did.
+const rootsByContainer = new WeakMap<HTMLElement, Root>();
+
+function getRoot(container: HTMLElement) {
+    const root = rootsByContainer.get(container) ?? createRoot(container);
+    rootsByContainer.set(container, root);
+    return root;
+}
 
 /**
  * Render a workflow into a DOM element from its JSON.
@@ -63,19 +72,20 @@ export const renderWorkflow = (
 
     const { themeMode = "dark", ...viewerOptions } = options;
 
-    ReactDOM.render(
-        <ThemeProvider theme={createWoveTheme(themeMode)}>
-            {/* Scoped, not global: the container is often one cell of a larger page. */}
-            <ScopedCssBaseline
-                sx={{ height: "100%", overflow: "auto", p: 2, bgcolor: "background.default" }}>
-                {workflowConfig ? (
-                    <WorkflowViewer workflow={workflowConfig} {...viewerOptions} />
-                ) : (
-                    <DemoApp />
-                )}
-            </ScopedCssBaseline>
-        </ThemeProvider>,
-        domElement,
+    getRoot(domElement).render(
+        <StrictMode>
+            <ThemeProvider theme={createWoveTheme(themeMode)}>
+                {/* Scoped, not global: the container is often one cell of a larger page. */}
+                <ScopedCssBaseline
+                    sx={{ height: "100%", overflow: "auto", p: 2, bgcolor: "background.default" }}>
+                    {workflowConfig ? (
+                        <WorkflowViewer workflow={workflowConfig} {...viewerOptions} />
+                    ) : (
+                        <DemoApp />
+                    )}
+                </ScopedCssBaseline>
+            </ThemeProvider>
+        </StrictMode>,
     );
 };
 

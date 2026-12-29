@@ -146,11 +146,24 @@ export function WorkflowViewer({
     return (
         <Stack spacing={2} className="wove-workflow-viewer">
             {showHeader && (
-                <Stack direction="row" spacing={1} alignItems="baseline" flexWrap="wrap" useFlexGap>
+                <Stack
+                    direction="row"
+                    spacing={1}
+                    useFlexGap
+                    sx={{
+                        alignItems: "baseline",
+                        flexWrap: "wrap",
+                    }}
+                >
                     <Typography variant="h6">
                         {title ?? workflowInstance.name ?? "Workflow"}
                     </Typography>
-                    <Typography variant="caption" color="text.secondary">
+                    <Typography
+                        variant="caption"
+                        sx={{
+                            color: "text.secondary",
+                        }}
+                    >
                         {units.length} {units.length === 1 ? "unit" : "units"}
                     </Typography>
                     {applicationLabels.map((label) => (
@@ -160,7 +173,12 @@ export function WorkflowViewer({
             )}
 
             {units.length === 0 ? (
-                <Typography variant="body2" color="text.secondary">
+                <Typography
+                    variant="body2"
+                    sx={{
+                        color: "text.secondary",
+                    }}
+                >
                     This workflow has no units to show.
                 </Typography>
             ) : (
@@ -183,10 +201,13 @@ export function WorkflowViewer({
                     </Typography>
                     <Divider />
                     <Box
-                        height={flowchartHeight}
                         tabIndex={0}
                         onFocus={() => setIsFlowchartFocused(true)}
-                        onBlur={() => setIsFlowchartFocused(false)}>
+                        onBlur={() => setIsFlowchartFocused(false)}
+                        sx={{
+                            height: flowchartHeight,
+                        }}
+                    >
                         {/* Keyed so switching subworkflows lays out from scratch. */}
                         <ReactFlowProvider key={activeSubworkflow?.id}>
                             <UnitsFlowchart

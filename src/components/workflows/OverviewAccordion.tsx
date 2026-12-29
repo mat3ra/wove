@@ -40,7 +40,7 @@ function DefaultApplication({ application }: ApplicationComponentProps) {
     if (!app) return null;
     const label = [app.name, app.version, app.build].filter(Boolean).join(" ");
     return (
-        <Grid item xs={12} className="wove-default-application">
+        <Grid className="wove-default-application" size={12}>
             <strong>Application:</strong> {label || "unknown"}
         </Grid>
     );
@@ -51,7 +51,7 @@ function DefaultModel({ model }: ModelComponentProps) {
     if (!m) return null;
     const label = m.name ?? m.method?.name ?? "unknown";
     return (
-        <Grid item xs={12} className="wove-default-model">
+        <Grid className="wove-default-model" size={12}>
             <strong>Model:</strong> {label}
         </Grid>
     );
@@ -92,7 +92,8 @@ export function OverviewAccordion({
             defaultExpanded={isExpanded}
             expanded={isExpanded}
             disableGutters
-            header="Overview">
+            header="Overview"
+        >
             <Grid container direction="row">
                 <Properties subworkflow={subworkflow} onUpdate={onUpdate} editable={false} />
                 <ApplicationComponent
