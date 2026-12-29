@@ -67,3 +67,43 @@ test("WORKFLOW_COLUMNS keeps the ids the users' saved columns refer to", () => {
         ],
     );
 });
+
+/** What MongoDB returns for a projection of these paths. */
+function pickFields(document: any, paths: string[]): any {
+    if (Array.isArray(document)) {
+        return document.map((item) => pickFields(item, paths));
+    }
+
+    const names = [...new Set(paths.map((path) => path.split(".")[0]))];
+
+    return Object.fromEntries(
+        names
+            .filter((name) => name in document)
+            .map((name) => {
+                const nestedPaths = paths
+                    .filter((path) => path.startsWith(`${name}.`))
+                    .map((path) => path.slice(name.length + 1));
+                const isWhole = paths.includes(name);
+
+                return [name, isWhole ? document[name] : pickFields(document[name], nestedPaths)];
+            }),
+    );
+}
+
+test("WORKFLOW_COLUMNS shows the same for a workflow with only the fields of the column", () => {
+    const otherWorkflow = standataWorkflows.find(
+        ({ subworkflows: [{ application }] }) =>
+            application.name !== workflowConfig.subworkflows[0].application.name,
+    )!;
+    const nestedWorkflow = { ...otherWorkflow, workflows: [{ ...otherWorkflow, workflows: [] }] };
+    const workflow = { ...workflowConfig, workflows: [nestedWorkflow] };
+
+    WORKFLOW_COLUMNS.forEach(({ id, value, fields = [] }) => {
+        assert.strictEqual(value?.(pickFields(workflow, fields)), value?.(workflow), id);
+    });
+    assert.ok(
+        getValues(workflow).usedApplication?.includes(
+            otherWorkflow.subworkflows[0].application.name,
+        ),
+    );
+});

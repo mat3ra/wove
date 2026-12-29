@@ -17,6 +17,14 @@ const getPropertyNames = ({ properties }: WorkflowSchema) =>
 const getSubworkflowNames = ({ subworkflows }: WorkflowSchema) =>
     subworkflows.map(({ name }) => name);
 
+/** What `getUsedApplications` reads: it also goes through the nested workflows, at every level. */
+const APPLICATION_FIELDS = [
+    "subworkflows.application.name",
+    "subworkflows.application.version",
+    "workflows.subworkflows.application",
+    "workflows.workflows",
+];
+
 export const workflowNameColumn: ExplorerColumn<WorkflowSchema> = {
     ...nameColumn,
     value: ({ name }) => name || "Untitled workflow",
@@ -30,6 +38,7 @@ export const WORKFLOW_COLUMNS: ExplorerColumn<WorkflowSchema>[] = [
         id: "usedApplication",
         title: "Used application",
         sortBy: "subworkflows.0.application.name",
+        fields: APPLICATION_FIELDS,
         value: (workflow) =>
             getUsedApplications(workflow)
                 .map(({ name }) => name)
@@ -39,6 +48,7 @@ export const WORKFLOW_COLUMNS: ExplorerColumn<WorkflowSchema>[] = [
         id: "applicationsVersion",
         title: "Application Version",
         sortBy: "subworkflows.0.application.version",
+        fields: APPLICATION_FIELDS,
         value: (workflow) =>
             getUsedApplications(workflow)
                 .map(({ version }) => version)
@@ -49,6 +59,7 @@ export const WORKFLOW_COLUMNS: ExplorerColumn<WorkflowSchema>[] = [
         title: "Properties",
         isHidden: true,
         sortBy: "properties.0",
+        fields: ["properties"],
         maxWidth: 800,
         value: (workflow) => getPropertyNames(workflow)?.join(", "),
         render: (workflow) => <ChipsCell variant="filled" items={getPropertyNames(workflow)} />,
@@ -57,6 +68,7 @@ export const WORKFLOW_COLUMNS: ExplorerColumn<WorkflowSchema>[] = [
         id: "subworkflows",
         title: "Subworkflows",
         sortBy: "subworkflows.0.name",
+        fields: ["subworkflows.name"],
         maxWidth: 800,
         value: (workflow) => getSubworkflowNames(workflow).join(", "),
         render: (workflow) => <ChipsCell items={getSubworkflowNames(workflow)} />,
@@ -65,6 +77,7 @@ export const WORKFLOW_COLUMNS: ExplorerColumn<WorkflowSchema>[] = [
         id: "tags",
         title: "Tags",
         sortBy: "tags.0",
+        fields: ["tags"],
         maxWidth: 800,
         value: ({ tags }) => tags?.join(", "),
         render: ({ tags }) => <ChipsCell items={tags} />,
@@ -74,6 +87,7 @@ export const WORKFLOW_COLUMNS: ExplorerColumn<WorkflowSchema>[] = [
         title: "Description",
         isHidden: true,
         sortBy: "description",
+        fields: ["description"],
         value: ({ description }) => description,
     },
 ];
