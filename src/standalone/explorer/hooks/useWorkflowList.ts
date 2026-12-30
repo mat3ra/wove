@@ -1,4 +1,5 @@
 import {
+    type ExplorerColumn,
     type ExplorerRow,
     type ExplorerSet,
     type ExplorerState,
@@ -12,6 +13,7 @@ import sift from "sift";
 
 import { WORKFLOW_COLUMNS } from "../../../components/explorer";
 
+const COLUMNS = Object.values<ExplorerColumn<WorkflowSchema>>(WORKFLOW_COLUMNS);
 const PERMISSIONS = { open: true, expand: true, collapse: true };
 
 /** What an app's server does for its explorer, here in memory: searches, sorts and cuts out a page. */
@@ -54,7 +56,7 @@ function findWorkflows(workflows: WorkflowSchema[], state: ExplorerState) {
 
 function sortWorkflows(workflows: WorkflowSchema[], sort: ExplorerState["sort"]) {
     const [{ columnId, direction } = { columnId: "", direction: "asc" as const }] = sort;
-    const sortBy = WORKFLOW_COLUMNS.find(({ id }) => id === columnId)?.sortBy;
+    const sortBy = COLUMNS.find(({ id }) => id === columnId)?.sortBy;
 
     return sortBy ? orderBy(workflows, sortBy, direction) : workflows;
 }

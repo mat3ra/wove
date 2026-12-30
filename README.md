@@ -113,13 +113,17 @@ import {
 } from "@mat3ra/wove/dist/components/explorer";
 
 // Module-level constants: a new array on each render rebuilds the grid.
-const COLUMNS = [...WORKFLOW_COLUMNS, { id: "owner", title: "Owner", value: ({ owner }) => owner }];
+const COLUMNS = [
+    ...Object.values({ ...WORKFLOW_COLUMNS, icon: ownIconColumn }),
+    { id: "owner", title: "Owner", value: ({ owner }) => owner },
+];
 const SEARCH = { fields: [...WORKFLOW_SEARCH_FIELDS, { id: "owner" }], jsonSchema };
 
 <WorkflowExplorer {...list} columns={COLUMNS} search={SEARCH} onOpen={openWorkflow} />;
 ```
 
-- Without `columns` it shows `WORKFLOW_COLUMNS`. To replace one, filter it out by its `id`.
+- Without `columns` it shows all of `WORKFLOW_COLUMNS`. For a short list, pick by name:
+  `[WORKFLOW_COLUMNS.name, WORKFLOW_COLUMNS.tags]`.
 - It needs `@mui/x-data-grid-premium`, Material UI 9 and cove's theme. It is not in the main export, so
   who only shows a workflow does not load the grid.
 - `src/standalone/explorer` is a complete example, with the rows in memory.

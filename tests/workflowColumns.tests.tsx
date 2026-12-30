@@ -2,6 +2,7 @@
 import assert from "node:assert";
 import test from "node:test";
 
+import type { ExplorerColumn } from "@mat3ra/cove/dist/mui-composed/components/entity-explorer";
 import JSONSchemasInterface from "@mat3ra/esse/dist/js/esse/JSONSchemasInterface";
 import esseSchemas from "@mat3ra/esse/dist/js/schemas.json";
 import type { WorkflowSchema } from "@mat3ra/esse/dist/js/types";
@@ -22,8 +23,10 @@ const workflowConfig: WorkflowSchema = {
     description: "A test workflow",
 };
 
+const columns = Object.values<ExplorerColumn<WorkflowSchema>>(WORKFLOW_COLUMNS);
+
 const getValues = (workflow: WorkflowSchema) =>
-    Object.fromEntries(WORKFLOW_COLUMNS.map(({ id, value }) => [id, value?.(workflow)]));
+    Object.fromEntries(columns.map(({ id, value }) => [id, value?.(workflow)]));
 
 test("WORKFLOW_COLUMNS shows the fields of a plain workflow", () => {
     const [{ application }] = workflowConfig.subworkflows;
@@ -54,7 +57,7 @@ test("WORKFLOW_COLUMNS names a workflow that has no name", () => {
 
 test("WORKFLOW_COLUMNS keeps the ids the users' saved columns refer to", () => {
     assert.deepStrictEqual(
-        WORKFLOW_COLUMNS.map(({ id }) => id),
+        columns.map(({ id }) => id),
         [
             "entityIcon",
             "name",
@@ -66,6 +69,15 @@ test("WORKFLOW_COLUMNS keeps the ids the users' saved columns refer to", () => {
             "description",
         ],
     );
+});
+
+test("an app picks a column by its name, and replaces one in its place", () => {
+    const icon = { ...WORKFLOW_COLUMNS.icon, width: 50 };
+    const [firstColumn, ...otherColumns] = Object.values({ ...WORKFLOW_COLUMNS, icon });
+
+    assert.strictEqual(WORKFLOW_COLUMNS.applications.id, "usedApplication");
+    assert.strictEqual(firstColumn, icon);
+    assert.deepStrictEqual(otherColumns, columns.slice(1));
 });
 
 /** What MongoDB returns for a projection of these paths. */
@@ -98,7 +110,7 @@ test("WORKFLOW_COLUMNS shows the same for a workflow with only the fields of the
     const nestedWorkflow = { ...otherWorkflow, workflows: [{ ...otherWorkflow, workflows: [] }] };
     const workflow = { ...workflowConfig, workflows: [nestedWorkflow] };
 
-    WORKFLOW_COLUMNS.forEach(({ id, value, fields = [] }) => {
+    columns.forEach(({ id, value, fields = [] }) => {
         assert.strictEqual(value?.(pickFields(workflow, fields)), value?.(workflow), id);
     });
     assert.ok(
