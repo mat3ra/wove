@@ -4,7 +4,7 @@
  * from @mat3ra/standata, or paste any workflow JSON and render it.
  */
 import type { WorkflowSchema } from "@mat3ra/esse/dist/js/types";
-import { WorkflowStandata } from "@mat3ra/standata";
+import { WorkflowStandata } from "@mat3ra/standata/dist/js/workflow";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
