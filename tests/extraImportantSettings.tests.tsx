@@ -1,8 +1,7 @@
 /* eslint-disable @typescript-eslint/no-floating-promises */
+import { Utils } from "@mat3ra/utils";
 import assert from "node:assert";
 import test from "node:test";
-
-import { Utils } from "@mat3ra/utils";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 

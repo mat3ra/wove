@@ -3,10 +3,9 @@ import Divider from "@mui/material/Divider";
 import React from "react";
 import s from "underscore.string";
 
-import { InnerContainer, StyledCard } from "./UnitCard.styled";
-
 import { CardFooter } from "../common/CardFooter";
 import { CardHeader } from "../common/CardHeader";
+import { InnerContainer, StyledCard } from "./UnitCard.styled";
 
 const statusToColorEnum: Record<string, "default" | "warning" | "error" | "success"> = {
     idle: "default",
@@ -51,7 +50,8 @@ export function UnitCard({
             elevation={0}
             isAnimateOnHover={animateOnHover}
             isBorder={isBorder}
-            onClick={onCardClick}>
+            onClick={onCardClick}
+        >
             <InnerContainer isSelected={isSelected} type={unit.type} isTypeColor>
                 <CardHeader
                     title={unit.name}

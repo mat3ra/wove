@@ -1,6 +1,6 @@
+import Code from "@mat3ra/code";
 import { useCopyToClipboard } from "@mat3ra/cove/dist/hooks/useCopyToClipboard";
 import IconByName from "@mat3ra/cove/dist/mui/components/icon";
-import Code from "@mat3ra/code";
 import type { SubworkflowSchema } from "@mat3ra/esse/dist/js/types";
 import type { Subworkflow as WodeSubworkflow } from "@mat3ra/wode";
 import type { AnyWorkflowUnit } from "@mat3ra/wode/dist/js/units/factory";
@@ -11,11 +11,10 @@ import { useTheme } from "@mui/material/styles";
 import React, { useCallback, useMemo } from "react";
 import s from "underscore.string";
 
-import { UnitsAccordion } from "../units/UnitsAccordion";
-import { OverviewAccordion } from "./OverviewAccordion";
-
 import { CardFooter } from "../common/CardFooter";
 import { CardHeader } from "../common/CardHeader";
+import { UnitsAccordion } from "../units/UnitsAccordion";
+import { OverviewAccordion } from "./OverviewAccordion";
 
 export type WorkflowUnitCardProps = {
     index: number;

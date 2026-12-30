@@ -20,12 +20,12 @@ import "./bootstrap";
 import ScopedCssBaseline from "@mui/material/ScopedCssBaseline";
 import { ThemeProvider } from "@mui/material/styles";
 import React, { StrictMode } from "react";
-import { createRoot, type Root } from "react-dom/client";
+import { type Root, createRoot } from "react-dom/client";
 
-import { WorkflowViewer, type WorkflowViewerProps } from "../components/workflows/WorkflowViewer";
+import { type WorkflowViewerProps, WorkflowViewer } from "../components/workflows/WorkflowViewer";
 import type { WorkflowConfigInput } from "../utils/workflowConfig";
 import { DemoApp } from "./DemoApp";
-import { createWoveTheme, type ThemeMode } from "./theme";
+import { type ThemeMode, createWoveTheme } from "./theme";
 
 export type RenderWorkflowOptions = Pick<
     WorkflowViewerProps,
@@ -77,7 +77,8 @@ export const renderWorkflow = (
             <ThemeProvider theme={createWoveTheme(themeMode)}>
                 {/* Scoped, not global: the container is often one cell of a larger page. */}
                 <ScopedCssBaseline
-                    sx={{ height: "100%", overflow: "auto", p: 2, bgcolor: "background.default" }}>
+                    sx={{ height: "100%", overflow: "auto", p: 2, bgcolor: "background.default" }}
+                >
                     {workflowConfig ? (
                         <WorkflowViewer workflow={workflowConfig} {...viewerOptions} />
                     ) : (

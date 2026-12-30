@@ -130,7 +130,8 @@ function UnitsFlowchart(props: Props) {
             preventScrolling={isFocused}
             zoomOnScroll={isFocused}
             minZoom={0.2}
-            fitView>
+            fitView
+        >
             <Background gap={16} size={0.5} color="000" />
             <Controls />
         </ReactFlow>

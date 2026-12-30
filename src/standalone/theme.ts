@@ -1,4 +1,4 @@
-import { createTheme, type Theme } from "@mui/material/styles";
+import { type Theme, createTheme } from "@mui/material/styles";
 
 export type ThemeMode = "light" | "dark";
 

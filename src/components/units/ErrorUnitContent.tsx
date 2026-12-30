@@ -29,7 +29,8 @@ export function ErrorUnitContent({ unit }: Props) {
         <Box className="ErrorUnitContent" sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
             <Box
                 className="json-viewer-content"
-                sx={{ maxHeight: 400, overflow: "auto", borderRadius: 1 }}>
+                sx={{ maxHeight: 400, overflow: "auto", borderRadius: 1 }}
+            >
                 <JSONViewerAny
                     name="reason"
                     src={parseReasonForViewer((unit as any).reason)}

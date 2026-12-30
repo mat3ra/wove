@@ -1,8 +1,7 @@
 /* eslint-disable @typescript-eslint/no-floating-promises */
+import { UnitStatus, UnitType } from "@mat3ra/wode/dist/js/enums";
 import assert from "node:assert";
 import test from "node:test";
-
-import { UnitStatus, UnitType } from "@mat3ra/wode/dist/js/enums";
 
 import {
     createEdge,
