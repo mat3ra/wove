@@ -1,5 +1,6 @@
 import Dropdown from "@mat3ra/cove/dist/mui/components/dropdown";
 import IconByName from "@mat3ra/cove/dist/mui/components/icon";
+import InfoPopover from "@mat3ra/cove/dist/mui/components/popover/info-popover/InfoPopover";
 import Box from "@mui/material/Box";
 import Link from "@mui/material/Link";
 import Stack from "@mui/material/Stack";
@@ -7,8 +8,6 @@ import { styled } from "@mui/material/styles";
 import Switch from "@mui/material/Switch";
 import Typography from "@mui/material/Typography";
 import React from "react";
-
-import InfoPopover from "@mat3ra/cove/dist/mui/components/popover/info-popover/InfoPopover";
 
 const UnitTypeTitle = styled(Typography)(({ theme }) => ({
     fontWeight: "bold",

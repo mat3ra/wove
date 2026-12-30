@@ -1,5 +1,4 @@
 import Accordion from "@mat3ra/cove/dist/mui/components/accordion";
-const AccordionComponent = Accordion as any;
 import type { SubworkflowSchema } from "@mat3ra/esse/dist/js/types";
 import type { Model as ModeModel } from "@mat3ra/mode";
 import type { Subworkflow as WodeSubworkflow } from "@mat3ra/wode";
@@ -7,6 +6,8 @@ import Grid from "@mui/material/Grid";
 import React, { type ComponentType } from "react";
 
 import { Properties } from "../subworkflows/Properties";
+
+const AccordionComponent = Accordion as any;
 
 const noopSubworkflowSchema = (): undefined => undefined;
 
@@ -22,6 +23,7 @@ const noopSubworkflowSchema = (): undefined => undefined;
 // editors.
 // ---------------------------------------------------------------------------
 
+/* eslint-disable react/no-unused-prop-types -- contract of the injected component, wider than what the default uses */
 type ApplicationComponentProps = {
     application: unknown;
     onApplicationUpdate?: (...args: unknown[]) => void;
@@ -34,6 +36,7 @@ type ModelComponentProps = {
     onUpdate?: (model: ModeModel) => void;
     editable?: boolean;
 };
+/* eslint-enable react/no-unused-prop-types */
 
 function DefaultApplication({ application }: ApplicationComponentProps) {
     const app = application as { name?: string; version?: string; build?: string } | undefined;

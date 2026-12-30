@@ -11,6 +11,7 @@ import React, { type ComponentType } from "react";
 // ---------------------------------------------------------------------------
 
 type BrillouinZoneImageProps = {
+    // eslint-disable-next-line react/no-unused-prop-types -- used by the injected component only
     latticeType?: string;
     imgSrc?: string;
     description?: string;
@@ -31,7 +32,7 @@ function DefaultBrillouinZoneImage({ imgSrc, description }: BrillouinZoneImagePr
 const POINTS_PATH_PROVIDER_NAMES = ["kpath", "qpath", "explicitKPath"] as const;
 
 type PointsPathLikeProvider = {
-    name: (typeof POINTS_PATH_PROVIDER_NAMES)[number];
+    name: typeof POINTS_PATH_PROVIDER_NAMES[number];
     material: any;
 };
 

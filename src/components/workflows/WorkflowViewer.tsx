@@ -13,7 +13,7 @@ import Typography from "@mui/material/Typography";
 import React, { useCallback, useMemo, useState } from "react";
 import { ReactFlowProvider } from "reactflow";
 
-import { createWorkflowFromConfig, type WorkflowConfigInput } from "../../utils/workflowConfig";
+import { type WorkflowConfigInput, createWorkflowFromConfig } from "../../utils/workflowConfig";
 import type { Action } from "../units/types";
 import UnitsFlowchart from "../units/UnitsFlowchart";
 import { getUnitStatusCls } from "../units/utils";

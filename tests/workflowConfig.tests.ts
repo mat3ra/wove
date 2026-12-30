@@ -1,7 +1,4 @@
 /* eslint-disable @typescript-eslint/no-floating-promises */
-import assert from "node:assert";
-import test from "node:test";
-
 import JSONSchemasInterface from "@mat3ra/esse/dist/js/esse/JSONSchemasInterface";
 import esseSchemas from "@mat3ra/esse/dist/js/schemas.json";
 import type { JobSchema, WorkflowSchema } from "@mat3ra/esse/dist/js/types";
@@ -9,6 +6,8 @@ import { ApplicationRegistry } from "@mat3ra/standata";
 import StandataDriver from "@mat3ra/standata/dist/js/StandataDriver";
 import { WorkflowStandata } from "@mat3ra/standata/dist/js/workflow";
 import Workflow from "@mat3ra/wode/dist/js/Workflow";
+import assert from "node:assert";
+import test from "node:test";
 
 import { createWorkflowFromConfig, parseWorkflowConfig } from "../src/utils/workflowConfig";
 
